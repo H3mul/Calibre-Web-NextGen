@@ -39,6 +39,9 @@ class MetaRecord:
     languages: Optional[List[str]] = dataclasses.field(default_factory=list)
     tags: Optional[List[str]] = dataclasses.field(default_factory=list)
     format: Optional[str] = None
+    #: 1.0 only when the provider identified this very book by an exact key, such
+    #: as magazine and issue date, never for a similar title. Automatic fetch then
+    #: accepts the record even if its title differs. Say which key in match_reason.
     confidence_score: Optional[float] = None
     match_reason: Optional[str] = ""
     page_count: Optional[int] = None

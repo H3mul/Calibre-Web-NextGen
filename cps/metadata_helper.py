@@ -984,6 +984,16 @@ def _select_metadata_result(results, book_isbn, book_title=None, book_authors=No
                 if candidate and isbn13(candidate) == target:
                     return result
 
+    # A provider that identified the book by an exact key says so with a score
+    # of 1.0. Its title may then differ from the book's, which is often just a
+    # file name. Two such records contradict each other, so neither is trusted.
+    exact = [r for r in results if getattr(r, "confidence_score", None) == 1.0]
+    if len(exact) == 1:
+        log.info("Accepted %r for %r: exact match by its provider (%s)",
+                 getattr(exact[0], "title", ""), book_title,
+                 getattr(exact[0], "match_reason", "") or "no reason given")
+        return exact[0]
+
     if not book_title:
         return results[0]
 
